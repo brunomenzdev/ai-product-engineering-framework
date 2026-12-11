@@ -31,4 +31,4 @@ Roadmap under docs/product and first plan under docs/engineering.
 
 **Definition of completion** — First slice has a feasible sequence and explicit readiness status.
 
-**Next recommended workflow** — [define design](define-design.md) for missing interface direction or [implement feature](implement-feature.md) or [define architecture](define-architecture.md). Follow the [resume rules](README.md) if interrupted.
+**Next recommended workflow** — [Define design](define-design.md) for missing interface direction, [define architecture](define-architecture.md) for unresolved technical commitments or [implement a feature](implement-feature.md) when the slice is ready and authorized. Follow the [resume rules](README.md) if interrupted.

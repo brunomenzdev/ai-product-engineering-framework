@@ -29,6 +29,6 @@ Focused diff, evidence and updated project records.
 
 **Validation criteria** — Compare actual results with all acceptance scenarios and inspect unrelated changes.
 
-**Definition of completion** — The change is ready for independent review with limitations visible.
+**Definition of completion** — The change is ready for review with limitations visible. A solo developer can review the diff against the criteria unless independent approval is required.
 
-**Next recommended workflow** — [review feature](review-feature.md) or [polish ui](polish-ui.md). Follow the [resume rules](README.md) if interrupted.
+**Next recommended workflow** — [Review the feature](review-feature.md) after required checks. If visual inspection is blocked, resume [UI review](polish-ui.md) on the same revision when possible. Follow the [resume rules](README.md) if interrupted.

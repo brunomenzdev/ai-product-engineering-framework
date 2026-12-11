@@ -1,6 +1,8 @@
 # Workflow selection and resume rules
 
-Begin with [initialization](initialize-project.md) for a new idea. Otherwise use the [lifecycle](../methodology/lifecycle.md) to select the smallest applicable process.
+Begin with [initialization](initialize-project.md) for a new idea. Otherwise choose the smallest applicable process below. Consult the [lifecycle](../methodology/lifecycle.md) if the stage is unclear.
+
+Treat relevant context as a menu. Open a template only when creating or revising that record. Under [Lean](../methodology/profiles.md), domain output paths are suggested locations if a separate file is useful. Keep short answers in project context. Reuse existing approval within its scope. The same person may own several decisions unless project controls require separation.
 
 Before starting, check scope, profile, current evidence and pending approvals in project context. Reuse approved inputs. At interruption record workflow, completed steps, artifact links, unresolved decisions and next action. On return compare changed inputs and rerun only affected steps and dependent checks. A blocked criterion remains open. Never treat a next workflow as permission to execute it.
 

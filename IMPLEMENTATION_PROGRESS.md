@@ -1,6 +1,68 @@
 # Framework implementation record
 
-This tracks the template itself. Downstream projects may archive or remove this file. Resume by checking the latest entry, the working tree and AGENTS.md. The approved sequence is foundation, product, design, architecture and engineering, quality and delivery, skills and examples, publication materials, then validation.
+Maintainer record only. Product copies may remove it. The initial implementation is complete. Historical phase notes describe the state at the time of each phase. Use the review below for current priorities.
+
+## Pre-release review · 2026-12-11
+
+**Recommendation — hold the first official release** until the owner supplies the copyright holder, confirms a working private reporting route and checks onboarding from a clean template copy. Local baseline was commit `46792bd` with no local tags. Remote settings, release history and private reporting availability were not inspected.
+
+### Findings
+
+Critical means immediate serious harm, High warrants action before release, Medium affects repeatable adoption and Low affects clarity or maintenance. No Critical finding surfaced in this documentation review. This is not a security audit.
+
+| Severity | Problem and impact at baseline | Change or recommendation | Affected files |
+| --- | --- | --- | --- |
+| High | The MIT notice still names a placeholder. Downstream copies would inherit unresolved attribution. | **Open.** Owner supplies the correct holder and verifies the year before tagging. | LICENSE, CONTRIBUTING.md |
+| High | The private reporting route was conditional with no confirmed responder. A reporter could have no usable confidential channel. | **Open.** Clarified fallback. Maintainer must verify private reporting from a reporter account or publish a monitored alternative and confirm receipt of a harmless test. | SECURITY.md, CONTRIBUTING.md |
+| High | Lean permitted consolidation while initialization called several full workflows, demanded a roadmap and implied a second request. A small task could trigger redundant discovery, documents and confirmation. | **Edited.** Use one record, request only decisions that change the plan and preserve risk-based gates. Test with a new user before release. | methodology/profiles.md, workflows/README.md, workflows/initialize-project.md, templates/project-context.template.md |
+| Medium | Several context links looked mandatory for every task. Recursive reading could obscure the current decision. | **Edited.** Start from current records and one workflow. Consult linked material on demand. Measure actual context use during trials. | AGENTS.md, workflows/README.md |
+| Medium | Planning offered three destinations without conditions. Implementation called UI review twice in its routing and implied a separate reviewer for solo work. Acceptance lacked a clear stopping point. | **Edited.** Route by missing decision, preserve current rendered evidence and stop at acceptance unless further work is authorized. | workflows/plan-mvp.md, workflows/implement-feature.md, workflows/review-feature.md |
+| Medium | A copied template has no recorded baseline or migration contract. Wholesale updates could overwrite local instructions. | **Proposed.** Use the manual version and upgrade procedure below. | CHANGELOG.md, AGENTS.md, proposed framework-version.yml and workflows/upgrade-framework.md |
+| Medium | Structural checks were one-off exercises. A later rename or malformed form could break onboarding silently. | **Proposed.** One offline validation job for upstream maintainers. | .github/ISSUE_TEMPLATE/, templates/, workflows/, proposed .github/workflows/validate.yml |
+| Medium | Simulated handoffs establish neither productivity nor reliability. A feature roadmap alone cannot justify a stable release. | **Planned.** Compare matched tasks and gate releases on observed results. | examples/README.md, README.md, this record |
+| Low | Readers had to infer how to reuse existing specifications. Methodological sources were scattered. | **Edited.** Added a reuse comparison, direct navigation and attribution. Preserve resource-specific uncertainty and terms. | README.md, skills/registry.md |
+| Low | Setup advice, pending publication tasks and historical progress were mixed. Contribution guidance referred to a vague domain index. | **Edited.** Separate administrator setup, release ownership and historical notes. Keep changes Unreleased until tagged. | README.md, SECURITY.md, CONTRIBUTING.md, CHANGELOG.md, IMPLEMENTATION_PROGRESS.md |
+
+### Upgrade proposal
+
+At the first tag, consider a one-field root marker `framework-version.yml` containing `version: "0.1.0"`. This records the upstream baseline only. Keep the product version independent. Avoid adding an unverified source URL. Document the trusted upstream alongside the baseline in product context. Use patch releases for compatible corrections, minor releases for additions and clearly flagged pre-1.0 migrations. After 1.0 reserve breaking paths, required fields or approval changes for major releases. Each changelog entry should describe affected files, required migration and any action that can safely be skipped.
+
+Trial this procedure in a downstream copy before adding a thirteenth workflow. Extract it to `workflows/upgrade-framework.md` only if repeated upgrades justify that navigation.
+
+1. Identify the current baseline and target tag. If the marker is absent, establish provenance using the original snapshot or compare manually. Never guess from the product version.
+2. Start from a clean review branch with a recoverable pre-upgrade commit. Compare old upstream, target and local files. Read intervening release notes. Inspect new instructions and actions before enabling them.
+3. Apply relevant changes to methodology, templates and workflows. Merge local changes deliberately. Keep product code, docs, decisions, credentials and release history intact. Review AGENTS.md, licensing, repository policy and .github separately with their owners. Pause on conflicting authority.
+4. Check internal links, local overrides and one real product task. Record intentional omissions and remaining migration work. Update the marker only after required migrations pass and the owner accepts the diff. Revert the isolated upgrade commit to restore both content and marker if necessary.
+
+### Minimal validation proposal
+
+Use one upstream-only GitHub Actions job on pull requests and pushes to the default branch. Limit permissions to contents read, disable persisted checkout credentials and pin checkout to a reviewed full commit SHA. Use a short timeout, no secrets and no privileged pull request trigger. Scope the job to the canonical repository once its identity is confirmed so product copies can replace framework files freely. See [GitHub’s secure use guidance](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions).
+
+Use runner-provided Ruby with standard YAML support and one small repository check. No product installation, package manager, network link crawler or matrix is needed. Check the chosen runner for Ruby before enabling. Fail with file, line and reason.
+
+- Verify root governance files, docs index, six domain folders, context template, initialization, workflow indexes, issue forms and PR template. Check indexed paths in both directions. Allow new entries without hard-coded totals.
+- For the repository's inline Markdown syntax, resolve relative targets with exact Git path case, directory targets and simple heading fragments. Ignore code examples. Report unsupported anchors for manual review. Keep external availability and Mermaid rendering separate.
+- Validate required template headings, placeholder syntax, workflow sections and next destinations. Check release-only placeholders outside templates. Treat an unresolved license holder as a release blocker.
+- Parse YAML safely with aliases disabled. Check issue form names, descriptions, body entries and unique IDs. Syntax checks alone cannot confirm GitHub accepts a workflow or form.
+- Exercise the job with a clean copy and isolated faults such as a renamed target, missing heading, malformed YAML and missing AGENTS.md. Expect a specific failure for each. No hosted job has been run.
+
+### Paired evaluation protocol
+
+Recruit consenting developers using a real small application or representative maintained test fixture. Before starting, freeze the base commit, synthetic fixtures, task text, allowed answers, acceptance tests, budget and scoring rules. Use the same model revision, settings, tools, repository conventions and human permissions in each pair. Keep existing coding rules and specifications in both conditions. Add only the framework and its entry instruction in the treatment. Use separate fresh worktrees and sessions with no shared transcripts. Disable optional skills in both.
+
+| Scenario | Identical task in each arm | Independent acceptance checks |
+| --- | --- | --- |
+| Lean change | Add a local filter to an existing list of 20 synthetic jobs, 7 open. Keep the original ordering. No backend changes. | Open returns exactly 7, clearing restores 20, zero matches shows recovery, keyboard works and a narrow view remains usable. Inspect rendered output. Count documents and redundant questions. |
+| Integration | Accept a partner shipment event. Simulate a response lost after commit, then retry the same event twice. | One durable business effect, stable receipt, conflicting payload rejected and a different tenant isolated. Restart before retry. Check storage independently of logs. |
+| Handoff | In fresh sessions change one acceptance rule, preserving all other constraints. For the filter add an option for the 13 closed jobs. | Verify all three counts, prior accessibility behavior, preserved exclusions and whether the next contributor can identify the changed rule without prior chat. |
+
+Run a pilot pair per task to debug the harness. Exclude pilots from the comparison. Then repeat at least three pairs per scenario with independently reset sessions, alternating which arm runs first. Assign different operators or counterbalance experience to reduce learning effects. Include setup, discovery, review, corrections and handoff time. Stop both arms at the same predeclared deadline. Retain failed and incomplete trials.
+
+Primary measures are required checks passed over checks attempted **and** total required, critical failures and time to independently accepted change. Record elapsed and active human minutes separately. Compare paired time only for pairs completing both arms. Report timeouts separately. Track rework rounds, unnecessary approvals, new documents, unsupported claims and context tokens or cost where observable. Mark unavailable measurements unknown. A reviewer should run withheld checks on anonymized application diffs when feasible, then assess documentation and decision traceability separately.
+
+Publish sanitized prompts, fixture revision, scoring rubric, run order, raw paired outcomes, median differences, ranges and limitations with permission. Treat any data isolation failure or fabricated validation as a blocker. Decide acceptable extra human effort before trials. Simplify or drop steps that consistently add effort without improving acceptance, recovery or handoff. Small samples inform revisions only. Seek independent replications before claiming general benefits. No comparative results are available.
+
+## Historical implementation log
 
 ## Phase 0 — Planning
 
@@ -76,4 +138,4 @@ Inspected empty main branch, no commits. No files created or modified. Owner app
 - Decision — Linked initialization directly to its component workflows, clarified conditional review and added a first-slice field. Preserve fictional records outside docs.
 - Validation — Checked requested filenames, paths, link targets and anchors, directory indexes, template and workflow sections, YAML and example JSON. Parsed Mermaid grammar with VS Code’s installed parser using counters for DOM callbacks (9 nodes, 12 connections). Simulated all three initialization routes in memory and reviewed evidence, approval and resumption boundaries.
 - Outstanding — No GitHub rendering, application tests, agent interoperability or third-party installations tested. Unverified sources remain labeled. Owner attribution and a private contact remain publication tasks.
-- Next — Framework work complete. Keep local until publication is authorized.
+- Next — Initial build complete. See the pre-release review at the top for remaining owner actions.

@@ -13,7 +13,7 @@
 ## Execution steps
 
 1. Trace changed behavior against criteria, exclusions and prior contracts.
-2. Inspect failure handling, security and data effects. Reproduce priority checks and inspect rendered UI when applicable.
+2. Inspect failure handling, security and data effects. Reproduce priority checks. For UI changes inspect rendered evidence for this revision. Repeat missing, invalidated or independently required checks.
 3. Report findings with impact and reproduction. Request correction and recheck the affected revision.
 4. Record completion status, evidence gaps and residual risks.
 
@@ -31,4 +31,4 @@ Review findings, disposition and linked evidence under docs/quality or the chang
 
 **Definition of completion** — Every applicable gate is supported before marking done.
 
-**Next recommended workflow** — [release product](release-product.md) or [implement feature](implement-feature.md) or [polish ui](polish-ui.md). Follow the [resume rules](README.md) if interrupted.
+**Next recommended workflow** — Return defects to [implementation](implement-feature.md) or [UI review](polish-ui.md). On acceptance, stop at handoff unless [another slice](plan-mvp.md) or a [release](release-product.md) is in scope. Follow the [resume rules](README.md) if interrupted.

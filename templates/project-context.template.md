@@ -12,12 +12,14 @@ Owner {{OWNER}} · Status {{DECISION_STATUS}} · Reviewed {{REVIEW_DATE}}
 - **Owner and authority** — Who can decide scope, technical commitments and release? {{OWNER_AND_AUTHORITY}}
 - **Profile** — Explain depth, constraints and risks. {{PROFILE}}
 - **Stage** — List last accepted outcome and next unmet condition. {{STAGE}}
-- **Index** — Link current domain records with status. {{INDEX}}
+- **Outcome and scope** — What should improve, how will you know and what is excluded? {{OUTCOME}}
+- **Solution and risk** — Describe the simplest approach, main failure mode, recovery and privacy considerations. {{SOLUTION}}
 - **Resume** — Name workflow, step, pending checks and next action. {{RESUME}}
-- **Next slice** — State the smallest outcome, acceptance check, exclusions and implementation readiness. {{NEXT_SLICE}}
+- **Next slice** — Give the first increment, success and failure checks and implementation readiness. {{NEXT_SLICE}}
 
 ## Optional
 
+- **Index** — Link any separate domain records with status. {{INDEX}}
 - **Tools** — Record available commands, unavailable tools and manual alternatives. {{TOOLS}}
 
 ## Decisions and unknowns
