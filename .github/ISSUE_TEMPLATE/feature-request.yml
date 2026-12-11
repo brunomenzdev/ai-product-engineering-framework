@@ -1,0 +1,30 @@
+name: Feature request
+description: Propose a specific improvement to the framework.
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic examples. Keep sensitive reports private.
+  - type: textarea
+    id: detail-1
+    attributes:
+      label: Developer task and problem
+    validations:
+      required: true
+  - type: textarea
+    id: detail-2
+    attributes:
+      label: Affected profiles and workflows
+    validations:
+      required: true
+  - type: textarea
+    id: detail-3
+    attributes:
+      label: Proposed change and alternatives
+    validations:
+      required: true
+  - type: textarea
+    id: detail-4
+    attributes:
+      label: How to verify improvement
+    validations:
+      required: true

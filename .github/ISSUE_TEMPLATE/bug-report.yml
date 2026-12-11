@@ -1,0 +1,30 @@
+name: Bug report
+description: Report incorrect guidance, broken links or a workflow that cannot be completed.
+body:
+  - type: markdown
+    attributes:
+      value: Use synthetic examples. Keep sensitive reports private.
+  - type: textarea
+    id: detail-1
+    attributes:
+      label: Affected path and revision
+    validations:
+      required: true
+  - type: textarea
+    id: detail-2
+    attributes:
+      label: Profile and steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: detail-3
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: detail-4
+    attributes:
+      label: Observed result and impact
+    validations:
+      required: true
